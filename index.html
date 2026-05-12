@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel PDF Flipbook</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Pastel Flipbook</h1>
+            <p>Upload a PDF to create your animated book</p>
+        </header>
+
+        <div class="upload-section" id="upload-zone">
+            <input type="file" id="pdf-input" accept="application/pdf" />
+            <label for="pdf-input" class="upload-btn">Choose PDF</label>
+            <div id="loading-msg" class="hidden">Rendering pages... please wait.</div>
+        </div>
+
+        <div id="book-wrapper" class="hidden">
+            <div id="flipbook" class="flipbook">
+                <!-- Pages will be injected here -->
+            </div>
+            
+            <div class="controls">
+                <button id="prev-btn">← Previous</button>
+                <span id="page-num">0 / 0</span>
+                <button id="next-btn">Next →</button>
+            </div>
+            
+            <button onclick="location.reload()" class="reset-btn">Upload New PDF</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
